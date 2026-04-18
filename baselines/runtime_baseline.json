@@ -1,7 +1,85 @@
 {
-  "version": 1,
+  "captured_at": "2026-04-18T13:19:07.716035+00:00",
+  "models": {
+    "dim_customers": {
+      "execution_time": 0.058931,
+      "path": "models/marts/dim_customers.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.dim_customers"
+    },
+    "fct_orders": {
+      "execution_time": 0.024747,
+      "path": "models/marts/fct_orders.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.fct_orders"
+    },
+    "int_customer_order_metrics": {
+      "execution_time": 0.046937,
+      "path": "models/intermediate/int_customer_order_metrics.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_customer_order_metrics"
+    },
+    "int_customer_profile": {
+      "execution_time": 0.051037,
+      "path": "models/intermediate/int_customer_profile.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_customer_profile"
+    },
+    "int_order_payment_summary": {
+      "execution_time": 0.042869,
+      "path": "models/intermediate/int_order_payment_summary.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_order_payment_summary"
+    },
+    "int_orders_clean": {
+      "execution_time": 0.057599,
+      "path": "models/intermediate/int_orders_clean.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_orders_clean"
+    },
+    "int_orders_priced": {
+      "execution_time": 0.128652,
+      "path": "models/intermediate/int_orders_priced.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_orders_priced"
+    },
+    "int_orders_typed": {
+      "execution_time": 0.055019,
+      "path": "models/intermediate/int_orders_typed.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.int_orders_typed"
+    },
+    "rpt_customer_ltv": {
+      "execution_time": 0.048997,
+      "path": "models/reports/rpt_customer_ltv.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.rpt_customer_ltv"
+    },
+    "rpt_monthly_revenue": {
+      "execution_time": 0.047222,
+      "path": "models/reports/rpt_monthly_revenue.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.rpt_monthly_revenue"
+    },
+    "stg_customers": {
+      "execution_time": 0.064383,
+      "path": "models/staging/stg_customers.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.stg_customers"
+    },
+    "stg_orders": {
+      "execution_time": 0.071288,
+      "path": "models/staging/stg_orders.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.stg_orders"
+    },
+    "stg_payments": {
+      "execution_time": 0.058512,
+      "path": "models/staging/stg_payments.sql",
+      "status": "success",
+      "unique_id": "model.transaction_audit_demo.stg_payments"
+    }
+  },
   "project": "transaction_audit_demo",
-  "captured_at": null,
-  "models": {}
+  "version": 1
 }
-
