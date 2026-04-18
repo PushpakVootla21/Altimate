@@ -13,6 +13,10 @@ models:
         description: Net revenue after discount.
         data_tests:
           - not_null
+      - name: discount_rate
+        description: Average discount rate observed across the month.
+        data_tests:
+          - not_null
 
   - name: rpt_customer_ltv
     description: Customer lifetime-value report derived from the customer dimension.
