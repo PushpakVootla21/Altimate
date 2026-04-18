@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Core order fact table used to measure revenue, discounting, and payment completion.
+    columns:
+      - name: order_id
+        description: Primary key for the order fact.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer foreign key.
+        data_tests:
+          - not_null
+      - name: is_paid_in_full
+        description: Flag showing whether payment has cleared the net order total.
+        data_tests:
+          - not_null
+
+  - name: dim_customers
+    description: Customer dimension enriched with order and revenue metrics.
+    columns:
+      - name: customer_id
+        description: Primary key for the customer dimension.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_health
+        description: Current customer engagement classification.
+        data_tests:
+          - not_null
+

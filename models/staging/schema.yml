@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Typed customer records prepared for downstream dimensional models.
+    columns:
+      - name: customer_id
+        description: Typed customer key.
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: Lower-cased customer email.
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: Typed order records that enforce numeric keys and revenue columns.
+    columns:
+      - name: order_id
+        description: Typed order key.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer foreign key for each order.
+        data_tests:
+          - not_null
+      - name: order_total
+        description: Gross order total before discount.
+        data_tests:
+          - not_null
+
+  - name: stg_payments
+    description: Typed payment events keyed back to each order.
+    columns:
+      - name: payment_id
+        description: Payment event key.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Order foreign key for the payment event.
+        data_tests:
+          - not_null
+

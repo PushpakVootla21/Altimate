@@ -1,0 +1,9 @@
+.venv/
+.venv_state/
+dbt_packages/
+logs/
+target/
+*.pyc
+__pycache__/
+.DS_Store
+.user.yml

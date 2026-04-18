@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: rpt_monthly_revenue
+    description: Monthly revenue report that summarizes order volume and net revenue.
+    columns:
+      - name: month_start
+        description: Calendar month for the report row.
+        data_tests:
+          - unique
+          - not_null
+      - name: net_revenue
+        description: Net revenue after discount.
+        data_tests:
+          - not_null
+
+  - name: rpt_customer_ltv
+    description: Customer lifetime-value report derived from the customer dimension.
+    columns:
+      - name: customer_id
+        description: Primary key for the report row.
+        data_tests:
+          - unique
+          - not_null
+      - name: lifetime_net_revenue
+        description: Lifetime net revenue for the customer.
+        data_tests:
+          - not_null

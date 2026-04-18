@@ -1,0 +1,7 @@
+customer_id,customer_name,email,signup_date,region
+1,Ana West,ana@example.com,2024-01-15,North
+2,Ben Ortiz,ben@example.com,2024-02-01,West
+3,Chloe Kim,chloe@example.com,2024-02-12,East
+4,Dev Patel,dev@example.com,2024-03-05,South
+5,Ella Stone,ella@example.com,2024-03-18,North
+

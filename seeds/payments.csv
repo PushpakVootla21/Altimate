@@ -1,0 +1,8 @@
+payment_id,order_id,payment_method,payment_status,amount_paid
+2001,1001,card,settled,110.00
+2002,1002,card,settled,89.50
+2003,1003,paypal,settled,40.00
+2004,1004,wire,settled,162.00
+2005,1005,card,pending,0.00
+2006,1006,card,settled,190.00
+

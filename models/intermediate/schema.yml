@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: int_orders_clean
+    description: First normalized order layer with transaction-safe naming and flags.
+    columns:
+      - name: order_id
+        description: Stable order key inherited from staging.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_orders_typed
+    description: Order enrichment layer that derives month and revenue-band metadata.
+    columns:
+      - name: order_month
+        description: Calendar month bucket for the order.
+        data_tests:
+          - not_null
+
+  - name: int_orders_priced
+    description: Order pricing layer that derives stable discount-rate metadata.
+    columns:
+      - name: discount_rate
+        description: Discount rate derived from discount and gross order totals.
+        data_tests:
+          - not_null
+
+  - name: int_order_payment_summary
+    description: Aggregated payment facts keyed back to each order.
+    columns:
+      - name: order_id
+        description: Order foreign key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_customer_profile
+    description: Customer profile layer with signup month normalization.
+    columns:
+      - name: customer_id
+        description: Stable customer identifier.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_customer_order_metrics
+    description: Customer-level rollup built from the order fact table.
+    columns:
+      - name: customer_id
+        description: Stable customer identifier.
+        data_tests:
+          - unique
+          - not_null
+

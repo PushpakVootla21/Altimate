@@ -1,0 +1,36 @@
+name: transaction_audit_demo
+version: 1.0.0
+config-version: 2
+
+profile: transaction_audit_demo
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  transaction_audit_demo:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+    reports:
+      +materialized: table
+
+seeds:
+  transaction_audit_demo:
+    +schema: main
+    +quote_columns: false
+

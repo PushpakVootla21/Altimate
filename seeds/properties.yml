@@ -1,0 +1,38 @@
+version: 2
+
+seeds:
+  - name: customers
+    description: Raw customer seed used as a portable source table for the demo.
+    columns:
+      - name: customer_id
+        description: Stable customer identifier.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: orders
+    description: Raw order seed used to demonstrate safe and unsafe schema changes.
+    columns:
+      - name: order_id
+        description: Stable order identifier that must remain integer-compatible.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer foreign key.
+        data_tests:
+          - not_null
+
+  - name: payments
+    description: Raw payment seed keyed by order.
+    columns:
+      - name: payment_id
+        description: Payment event identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Order foreign key.
+        data_tests:
+          - not_null
+

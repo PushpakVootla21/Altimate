@@ -1,0 +1,125 @@
+name: transaction-audit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      ALTIMATE_API_KEY: ${{ secrets.ALTIMATE_API_KEY }}
+      ALTIMATE_BASE_URL: ${{ secrets.ALTIMATE_BASE_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: make setup
+
+      - name: Resolve audit base ref
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "AUDIT_BASE_REF=origin/${{ github.base_ref }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: First build
+        id: build_first
+        shell: bash
+        run: |
+          set +e
+          make build
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Capture first state
+        if: steps.build_first.outputs.exit_code == '0'
+        run: ./.venv/bin/python scripts/state_snapshot.py --output target/state_first.json
+
+      - name: Second build
+        if: steps.build_first.outputs.exit_code == '0'
+        id: build_second
+        shell: bash
+        run: |
+          set +e
+          make build
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Capture second state
+        if: steps.build_first.outputs.exit_code == '0' && steps.build_second.outputs.exit_code == '0'
+        run: ./.venv/bin/python scripts/state_snapshot.py --output target/state_second.json
+
+      - name: Compare idempotency
+        if: steps.build_first.outputs.exit_code == '0' && steps.build_second.outputs.exit_code == '0'
+        id: idempotency
+        shell: bash
+        run: |
+          set +e
+          ./.venv/bin/python scripts/compare_snapshots.py --first target/state_first.json --second target/state_second.json
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Audit transaction
+        if: always()
+        run: make audit
+
+      - name: Render ASCII dashboard
+        if: always()
+        run: make report
+
+      - name: Publish transaction receipt
+        if: always()
+        run: ./.venv/bin/python scripts/write_summary.py target/normalized_audit.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enforce guardrails
+        if: always()
+        env:
+          BUILD_FIRST_EXIT: ${{ steps.build_first.outputs.exit_code }}
+          BUILD_SECOND_EXIT: ${{ steps.build_second.outputs.exit_code }}
+          IDEMPOTENCY_EXIT: ${{ steps.idempotency.outputs.exit_code }}
+        run: |
+          ./.venv/bin/python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          payload = json.loads(Path("target/normalized_audit.json").read_text())
+          blocking = payload["verdict"]["blocking_failures"]
+
+          def as_int(name: str) -> int:
+            value = os.environ.get(name)
+            if value in (None, "", "null"):
+              return 0
+            return int(value)
+
+          if as_int("BUILD_FIRST_EXIT") != 0:
+            sys.exit("First build failed.")
+
+          if os.environ.get("BUILD_SECOND_EXIT") not in (None, "", "null") and as_int("BUILD_SECOND_EXIT") != 0:
+            sys.exit("Second build failed.")
+
+          if os.environ.get("IDEMPOTENCY_EXIT") not in (None, "", "null") and as_int("IDEMPOTENCY_EXIT") != 0:
+            sys.exit("Idempotency verification failed.")
+
+          if blocking:
+            sys.exit("Audit reported blocking failures.")
+          PY
+
