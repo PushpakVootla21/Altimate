@@ -1,8 +1,7 @@
 order_id,customer_id,order_date,order_total,discount_amount,status
-1001,1,2024-04-01,120.00,10.00,completed
-1002,2,2024-04-03,89.50,0.00,completed
-1003,1,2024-04-04,42.25,2.25,completed
-1004,3,2024-04-05,180.00,18.00,completed
-1005,4,2024-04-07,75.00,5.00,pending
-1006,5,2024-04-10,210.00,20.00,completed
-
+ORD-1001,1,2024-04-01,120.00,10.00,completed
+ORD-1002,2,2024-04-03,89.50,0.00,completed
+ORD-1003,1,2024-04-04,42.25,2.25,completed
+ORD-1004,3,2024-04-05,180.00,18.00,completed
+ORD-1005,4,2024-04-07,75.00,5.00,pending
+ORD-1006,5,2024-04-10,210.00,20.00,completed
